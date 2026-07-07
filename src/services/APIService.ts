@@ -11,6 +11,7 @@ import { Platform } from 'react-native';
 import { getStore } from '@/store/storeAccessor';
 import I18n from '@/i18n';
 import { showToast } from '@/utils/toastUtils';
+import { TALBOT_INSTALLATION_URL } from '@/constants/url';
 
 const nonAccountRoutes = [
   'profile',
@@ -71,7 +72,7 @@ class APIService {
         const headers = this.getHeaders();
         const store = getStore();
         const state = store.getState();
-        config.baseURL = state.settings?.installationUrl;
+        config.baseURL = TALBOT_INSTALLATION_URL;
         const accountId = state.auth.user?.account_id;
         if (accountId && config.url && !nonAccountRoutes.includes(config.url)) {
           config.url = `api/v1/accounts/${accountId}/${config.url}`;

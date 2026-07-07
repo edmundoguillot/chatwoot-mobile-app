@@ -1,12 +1,12 @@
 import { createSelector } from '@reduxjs/toolkit';
 import { RootState } from '@/store';
+import { TALBOT_BASE_URL, TALBOT_INSTALLATION_URL, TALBOT_WEB_SOCKET_URL } from '@/constants/url';
 
 export const selectSettings = (state: RootState) => state.settings;
 
-export const selectInstallationUrl = createSelector(
-  selectSettings,
-  settings => settings.installationUrl,
-);
+// The app is locked to the Talbot installation: URL selectors always return
+// the fixed Talbot endpoints, regardless of any persisted state.
+export const selectInstallationUrl = () => TALBOT_INSTALLATION_URL;
 
 export const selectLocale = createSelector(selectSettings, settings =>
   settings.localeValue === 'zh' ? 'zh_CN' : settings.localeValue,
@@ -17,25 +17,18 @@ export const selectIsLocaleSet = createSelector(
   settings => settings.uiFlags.isLocaleSet,
 );
 
-export const selectIsSettingUrl = createSelector(
-  selectSettings,
-  settings => settings.uiFlags.isSettingUrl,
-);
-
-export const selectBaseUrl = createSelector(selectSettings, settings => settings.baseUrl);
+export const selectBaseUrl = () => TALBOT_BASE_URL;
 
 export const selectNotificationSettings = createSelector(
   selectSettings,
   settings => settings.notificationSettings,
 );
 
-export const selectWebSocketUrl = createSelector(selectSettings, settings => settings.webSocketUrl);
+export const selectWebSocketUrl = () => TALBOT_WEB_SOCKET_URL;
 
 export const selectTheme = createSelector(selectSettings, settings => settings.theme);
 
-export const selectIsChatwootCloud = createSelector(selectSettings, settings =>
-  settings.installationUrl.includes('app.chatwoot.com'),
-);
+export const selectIsChatwootCloud = () => false;
 
 export const selectChatwootVersion = createSelector(selectSettings, settings => settings.version);
 

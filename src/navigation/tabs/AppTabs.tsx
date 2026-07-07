@@ -48,7 +48,6 @@ export type TabParamList = {
   Inbox: undefined;
   Settings: undefined;
   Login: undefined;
-  ConfigInstallationURL: undefined;
   ForgotPassword: undefined;
   Search: undefined;
   Notifications: undefined;

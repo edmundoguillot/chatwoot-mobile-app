@@ -19,7 +19,9 @@ const shouldLoadDebugger = __DEV__ && !process.env.JEST_WORKER_ID;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const reactotronInstance = shouldLoadDebugger ? require('../../ReactotronConfig').default : null;
 
-const CURRENT_VERSION = 2;
+// v3: the app is locked to the Talbot installation (https://app.talbot.ar);
+// older persisted state may contain a different installation URL, so it is discarded.
+const CURRENT_VERSION = 3;
 
 const persistConfig = {
   key: 'Root',
